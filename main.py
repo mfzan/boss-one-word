@@ -51,6 +51,10 @@ def pick_word() -> str:
     best_word, best_score = None, -1
     for candidate in CANDIDATES:
         word, *scores = candidate
+        # A candidate only counts if it really is one word: letters
+        # only, no spaces, hyphens or punctuation sneaking a phrase in.
+        if not word.isalpha():
+            continue
         total = sum(scores)
         if total > best_score:
             best_word, best_score = word, total
