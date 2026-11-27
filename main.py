@@ -78,7 +78,13 @@ def main() -> None:
 
     with open(OUTPUT_PATH, "wb") as handle:
         handle.write(payload)
-    os.chmod(OUTPUT_DIR, 0o755)
+    try:
+        os.chmod(OUTPUT_DIR, 0o755)
+    except OSError:
+        # The output directory may belong to the sandbox (not us), so
+        # chmod can fail there; the file itself is ours, and that is
+        # the permission that matters.
+        pass
     os.chmod(OUTPUT_PATH, 0o644)
 
 
